@@ -1,5 +1,7 @@
 Welcome to the PinocchioSql wiki!
+
 > Beta version
+
 you can use PinocchioSql library for build queries \
 this library require [libpqxx](https://github.com/jtv/libpqxx) 
 
