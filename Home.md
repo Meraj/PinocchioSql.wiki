@@ -1,8 +1,8 @@
 Welcome to the PinocchioSql wiki!
 
 you can use PinocchioSql library for build queries \
-this library require [libpqxx](https://github.com/jtv/libpqxx) \
-
+this library require [libpqxx](https://github.com/jtv/libpqxx) 
+> Beta version
 
 Pinocchio Query Builder is similar to laravel query builder \
 at the first step we need to define querybuilder Class and connect to our database : 
@@ -26,16 +26,10 @@ qb.setTableName("persons");
 * [where](#-where)
 * [limit](#%EF%B8%8F-limit)
 * [orderBy](#%EF%B8%8F-orderby)
-* [count rows](#-count-rows)
-* [row exists/doesntExist](#-row-existsdoesntexist)
 * [insert](#-insert)
 * [update row/rows](#-update-rowrows)
 * [delete row/rows](#-delete-rowrows)
-* [paginate](#-paginate)
 * [run a custom query](#%EF%B8%8F-run-custom-query---rawquery)
-* [auto convert Cursor to Array](#-convert-cursor-to-array)
-* [build and get query as String](#%EF%B8%8F-build-and-get-query-as-string)
-* [get last executed query](#%EF%B8%8F-get-last-executed-query)
 ---
 now let`s explain how it work 
 
@@ -79,10 +73,6 @@ arioQB.select("person_name").addSelectRaw("count(*) as persons_count").first();
 ## 🟣 where
 * [where and orWhere](#where-and-orwhere)
 * [where with operation](#where-with-operation)
-* [whereNull/whereNotNull And orWhereNull/orWhereNotNull](#wherenullwherenotnull-and-orwherenullorwherenotnull)
-* [whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween](#wherebetweenwherenotbetween-and-orwherebetweenorwherenotbetween)
-* [whereRaw and orWhereRaw](#whereraw-and-orwhereraw)
-
 
 #### where and orWhere
 for where statements you can use where function
