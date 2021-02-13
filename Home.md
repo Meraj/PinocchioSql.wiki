@@ -1,8 +1,8 @@
 Welcome to the PinocchioSql wiki!
-
+> Beta version
 you can use PinocchioSql library for build queries \
 this library require [libpqxx](https://github.com/jtv/libpqxx) 
-> Beta version
+
 
 Pinocchio Query Builder is similar to laravel query builder \
 at the first step we need to define querybuilder Class and connect to our database : 
