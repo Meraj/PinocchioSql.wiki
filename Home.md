@@ -138,7 +138,7 @@ for update row/rows use :
 qb.update("phone_number","0");
 qb.where("id","6").update("person_name","nikita");
 
-qb.update({"person_name","phone_number"{,{"new name","0013333333"});
+qb.update({"person_name","phone_number"},{"new name","0013333333"});
 qb.where("id","6").update({"person_name","phone_number"},{"ario","09120000000"});
 ``` 
 > return pqxx::result
