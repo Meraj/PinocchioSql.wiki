@@ -6,11 +6,12 @@ you can use PinocchioSql library for build queries \
 this library require [libpqxx](https://github.com/jtv/libpqxx) 
 
 > this version has some bugs, when you use it like 
+
 ```cpp
 qb.where("column_one","test").get();
 ```
 > where statement repeat for next query so you have to use like : 
-``cpp
+```cpp
 qb.where("column_one","test");
 qb.get();
 ```
