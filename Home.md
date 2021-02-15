@@ -7,6 +7,7 @@ you can use the PinocchioSql library for build queries
 this library require [libpqxx](https://github.com/jtv/libpqxx)
   
 Pinocchio Query Builder is similar to the laravel query builder 
+
 ---
 if you want your queries doesn`t repeat you have to use it like below :
 
