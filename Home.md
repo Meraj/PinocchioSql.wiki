@@ -103,7 +103,8 @@ qb.first();
 * [where with operation](#where-with-operation)
 * [whereNull/whereNotNull And orWhereNull/orWhereNotNull](#wherenullwherenotnull-and-orwherenullorwherenotnull)
 * [whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween](#wherebetweenwherenotbetween-and-orwherebetweenorwherenotbetween)
-* [whereRaw and orWhereRaw](#whereraw-and-orwhereraw)
+* [whereRaw and orWhereRaw](#whereraw)
+* [where in](#where-in)
 #### where and orWhere
 for where statements you can use where function
 ```cpp
@@ -165,7 +166,13 @@ qb.get();
 qb.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number").orWhereNotBetween("id","3","6");
 qb.get();
 ```
-
+#### where in
+```cpp
+qb.whereIn("phone_number",std::vector<int> {0912,0933,0922,0905});
+qb.get();
+qb.whereNotIn("phone_number",std::vector<int> {0912,0933,0922,0905});
+qb.get();
+```
 #### whereRaw 
 maybe you want to execute your custom sql query in where
 ```cpp
