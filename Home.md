@@ -2,11 +2,11 @@ Welcome to the PinocchioSql wiki!
 
 > BETA VERSION
 
-you can use PinocchioSql library for build queries 
+you can use the PinocchioSql library for build queries 
 
 this library require [libpqxx](https://github.com/jtv/libpqxx)
   
-Pinocchio Query Builder is similar to laravel query builder 
+Pinocchio Query Builder is similar to the laravel query builder 
 ---
 if you want your queries doesn`t repeat you have to use it like below :
 
@@ -38,7 +38,7 @@ pqxx::connection Con(....);
 pinocchioQB qb = pinocchioQB(Con); // connect to database
 ```
 and then we need to define our table that we are going to run queries for it
-```kotlin
+```cpp
 qb.setTableName("persons");
 ```
 ---
