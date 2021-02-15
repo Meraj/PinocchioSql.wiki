@@ -53,6 +53,7 @@ qb.setTableName("persons");
 * [update row/rows](#-update-rowrows)
 * [delete row/rows](#-delete-rowrows)
 * [run a custom query](#%EF%B8%8F-run-custom-query---rawquery)
+* [join](#join)
 ---
 now let`s explain how it work 
 
@@ -231,3 +232,16 @@ arioQB.query("SELECT * FROM table_name WHERE id = 5"); // return pqxx::result
 ```
 > return pqxx::result 
 ---
+
+
+## join
+```cpp
+qb.innerJoin("table_one","table_one.column_one","table_two.column_one");
+qb.get();
+qb.leftJoin("table_one","table_one.column_one","table_two.column_one");
+qb.get();
+qb.rightJoin("table_one","table_one.column_one","table_two.column_one");
+qb.get();
+qb.fullJoin("table_one","table_one.column_one","table_two.column_one");
+qb.get();
+```
