@@ -1,23 +1,34 @@
 Welcome to the PinocchioSql wiki!
 
-> Beta version
+> BETA VERSION
 
-you can use PinocchioSql library for build queries \
-this library require [libpqxx](https://github.com/jtv/libpqxx) 
+you can use PinocchioSql library for build queries 
 
-> this version has some bugs, when you use it like 
+this library require [libpqxx](https://github.com/jtv/libpqxx)
+  
+Pinocchio Query Builder is similar to laravel query builder 
+---
+if you want your queries doesn`t repeat you have to use it like below :
 
-```cpp
-qb.where("column_one","test").get();
-```
-> where statement repeat for next query so you have to use like : 
 ```cpp
 qb.where("column_one","test");
 qb.get();
 ```
+otherwise (like write in a line like below) your query (in this case where statement) will be repeated in next query
+```cpp
+qb.where("column_one","test").get(); // where statemen (column_one = 'test') will repeat in next query
+qb.where("column_two","new test").get(); // where column_one = 'test' AND column_two = 'new test' 
+```
+write your query and the execute it ,so your query doesn't repeat in next query: 
+```cpp
+qb.select("id").where("name","test");
+qb.first(); // name = 'test'
+qb.select("id").where("phone","0912");
+qb.first() // phone = '0912'
+```
+---
 
-Pinocchio Query Builder is similar to laravel query builder \
-at the first step we need to define querybuilder Class and connect to our database : 
+lets connect to the database to execute some queries : 
 ```cpp
 pinocchioQB qb = pinocchioQB("dbName","dbUser","dbPass","dbHost","dbPort"); // connect to database
 ```
@@ -50,7 +61,7 @@ for get a single row use :
 ```cpp
 qb.first();
 ```
-> first() method return pqxx::result
+> first() method return pqxx::row
 
 ## ▶️ get multiple rows
 for getting multiple rows use : 
@@ -68,53 +79,98 @@ qb.get(10); // limit to get 10 rows
 #### select
 for select specific column ,just use select() function
 ```cpp
-qb.select("person_name").first() // for get a single column
-qb.select({"person_name","phone_number"}).first() // for get a multiple column
-qb.select("person_name").addSelect("phone_number").first() // this work too
+qb.select("person_name"); // for get a single column
+qb.first(); // execute and get first row
+qb.select(std::vector<std::string> {"person_name","phone_number"}); // for get a multiple column
+qb.first(); // execute and get first row
+qb.select("person_name").addSelect("phone_number"); // you can add multiple column name like this
+qb.first(); // execute and get first row
 ```
 addSelect is for the time that you write your query and want to add another column/columns \
 
 #### select with custom raw
 Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression ,use : 
 ```cpp
-qb.selectRaw("count(*) as persons_count, person_name").first();
+qb.selectRaw("count(*) as persons_count, person_name");
+qb.first();
 // Or 
-arioQB.select("person_name").addSelectRaw("count(*) as persons_count").first();
+arioQB.select("person_name").addSelectRaw("count(*) as persons_count");
+qb.first();
 ```
 
 ## 🟣 where
 * [where and orWhere](#where-and-orwhere)
 * [where with operation](#where-with-operation)
-
+* [whereNull/whereNotNull And orWhereNull/orWhereNotNull](#wherenullwherenotnull-and-orwherenullorwherenotnull)
+* [whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween](#wherebetweenwherenotbetween-and-orwherebetweenorwherenotbetween)
+* [whereRaw and orWhereRaw](#whereraw-and-orwhereraw)
 #### where and orWhere
 for where statements you can use where function
 ```cpp
-qb.where("person_name","jafar").first();
-qb.where("person_name","jafar").where("id","5").get(); // where person_name = jafar AND id = 5
+qb.where("person_name","jafar"); // where person_name = 'jafar'
+qb.first();
+qb.where("person_name","jafar").where("id","5");  // where person_name = 'jafar' AND id = 5
+qb.get();
 ```
 OrWhere : 
 ```cpp
-qb.where("person_name","jafar").orWhere("id","5").first(); // where person_name = jafar OR id = 5
+qb.where("person_name","jafar").orWhere("id","5") // where person_name = jafar OR id = 5
+qb.first();
 ```
-
 
 #### where with operation
 using operation in where statements ,for example LIKE and etc
 ```cpp
-qb.where("id","<","5").get();
-qb.where("person_name","LIKE","%jafar%").get();
+qb.where("id","<","5");
+qb.get();
+qb.where("person_name","LIKE","%jafar%");
+qb.get();
 ```
 also orWhere with operation : 
 ```cpp
-qb.where("id","<","5").orWhere("id",">","50").get();
-qb.where("person_name","LIKE","%ario%").orWhere("person_name","LIKE","%a name%").get();
+qb.where("id","<","5").orWhere("id",">","50"); // where id < 5 OR id > 50
+qb.get();
+qb.where("person_name","LIKE","%ario%").orWhere("person_name","LIKE","%a name%"); // where person_name LIKE '%ario%' OR person_name LIKE '%a name%'
+qb.get();
 ```
 
+#### whereNull/whereNotNull And orWhereNull/orWhereNotNull
+maybe you want to search in database and found null columns or maybe you want search for NOT Null columns
+```cpp
+qb.whereNull("phone_number"); // search in phone_number column and get the rows that phone_number is null
+qb.get();
+qb.whereNotNull("phone_number"); // search in phone_number column and get the rows that phone_number is NOT Null
+qb.get(); 
+```
+and also : 
+```cpp
+qb.where("id",">","5").orWhereNull("phone_number");
+qb.get();
+qb.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number");
+qb.get();
+```
+
+#### whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween
+maybe you want to get columns that they values are between 2 number you use : 
+```cpp
+qb.whereBetween("id","3","6");
+qb.get(); // rows that id column is between 3 and 6
+qb.whereNotBetween ("id","3","6");
+qb.get(); // rows that id column is NOT between 3 and 6
+```
+and with OR : 
+```cpp
+qb.where("id",">","5").orWhereNull("phone_number").orWhereBetween("id","3","6");
+qb.get();
+qb.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number").orWhereNotBetween("id","3","6");
+qb.get();
+```
 
 #### whereRaw 
 maybe you want to execute your custom sql query in where
 ```cpp
-qb.whereRaw("id > 50").get();
+qb.whereRaw("id > 50");
+qb.get();
 ```
 
 ## ⚫️ limit
