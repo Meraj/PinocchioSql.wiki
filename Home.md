@@ -185,9 +185,11 @@ qb.get();
 ## ⚫️ limit
 limit rows : 
 ```cpp
-qb.limit(5).get(); // select 5 rows
+qb.limit(5);
+qb.get(); // select 5 rows
 qb.get(5); // select 5 rows
-qb.limit(5,50).get(); // select 5 rows and Offset (get 5 rows after 50 rows passed) 
+qb.limit(5,50);
+qb.get(); // select 5 rows and Offset (get 5 rows after 50 rows passed) 
 ```
 limit(limit :Int, offset :Int)
 
@@ -195,9 +197,12 @@ limit(limit :Int, offset :Int)
 ## ⚪️ orderBy
 for sorting rows : 
 ```cpp
-qb.orderBy("id").get(); // sorting DESCENDING by the "id" column
-qb.orderBy("id","DESC").get(); // sorting DESCENDING by the "id" column
-qb.orderBy("id","ASC").get(); // sorting ascending by the "id" column
+qb.orderBy("id");
+qb.get(); // sorting DESCENDING by the "id" column
+qb.orderBy("id","DESC");
+qb.get(); // sorting DESCENDING by the "id" column
+qb.orderBy("id","ASC");
+qb.get(); // sorting ascending by the "id" column
 ```
 
 ## 🆕 insert 
@@ -211,17 +216,20 @@ qb.insert({"person_name","phone_number"},{"ario","09120000000"});
 for update row/rows use : 
 ```cpp
 qb.update("phone_number","0");
-qb.where("id","6").update("person_name","nikita");
+qb.where("id","6");
+qb.update("person_name","nikita");
 
 qb.update({"person_name","phone_number"},{"new name","0013333333"});
-qb.where("id","6").update({"person_name","phone_number"},{"ario","09120000000"});
+qb.where("id","6");
+qb.update({"person_name","phone_number"},{"ario","09120000000"});
 ``` 
 > return pqxx::result
 ## 🔴 delete row/rows
 delete row/rows  : 
 ```kotlin
 qb.delete(); // delete all rows
-qb.where("id","6").delete();
+qb.where("id","6");
+qb.delete();
 ```
 > return pqxx::result 
 
